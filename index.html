@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/cartaz-app/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Cartaz: preencha os dados do evento uma vez e receba o cartaz, as publicações e o texto para as redes sociais." />
+    <title>Cartaz · materiais de divulgação para eventos</title>
+    <script type="module" crossorigin src="/cartaz-app/assets/index-D24muEWy.js"></script>
+    <link rel="stylesheet" crossorigin href="/cartaz-app/assets/index-BZ2Z6vtB.css">
+  </head>
+  <body>
+    <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+    <header class="topo">
+      <div class="envolver">
+        <p class="marca">Cartaz</p>
+        <p class="topo__frase">Um formulário, todos os materiais de divulgação do seu evento.</p>
+      </div>
+    </header>
+
+    <main id="conteudo" class="envolver">
+      <h1>Dados do evento</h1>
+      <p class="entrada">
+        Preencha uma vez. Tudo fica guardado só neste navegador: nada é enviado para servidores.
+        <span id="estado-gravacao" class="estado" role="status" aria-live="polite"></span>
+      </p>
+
+      <div class="acoes" role="group" aria-label="Ficheiro do evento">
+        <button type="button" class="botao botao--secundario" id="carregar-exemplo">Experimentar com um exemplo</button>
+        <button type="button" class="botao botao--secundario" id="exportar">Guardar ficheiro do evento</button>
+        <label class="botao botao--secundario" for="importar">Abrir ficheiro do evento</label>
+        <input type="file" id="importar" accept=".json,application/json" class="sr-only" />
+        <button type="button" class="botao botao--secundario" id="limpar">Começar de novo</button>
+      </div>
+
+      <div id="resumo-erros" class="resumo-erros" role="alert" tabindex="-1" hidden></div>
+
+      <form id="formulario" novalidate>
+        <fieldset>
+          <legend>O evento</legend>
+          <div class="campo">
+            <label for="titulo">Nome do evento <span class="obrigatorio">(obrigatório)</span></label>
+            <input id="titulo" name="titulo" maxlength="60" required aria-describedby="ajuda-titulo" />
+            <p class="ajuda" id="ajuda-titulo">Curto e claro, até 60 carateres. Ex.: Festa de Verão de Vale do Sol</p>
+          </div>
+          <div class="campo">
+            <label for="subtitulo">Frase de apresentação (opcional)</label>
+            <input id="subtitulo" name="subtitulo" maxlength="80" />
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Quando</legend>
+          <div id="datas"></div>
+          <button type="button" class="botao botao--ligacao" id="mais-data">Acrescentar outro dia</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Onde</legend>
+          <div class="campo">
+            <label for="local">Local <span class="obrigatorio">(obrigatório)</span></label>
+            <input id="local" name="local" maxlength="60" required aria-describedby="ajuda-local" />
+            <p class="ajuda" id="ajuda-local">Ex.: Largo da Igreja, Salão da Junta</p>
+          </div>
+          <div class="campo">
+            <label for="morada">Localidade ou morada (opcional)</label>
+            <input id="morada" name="morada" maxlength="100" />
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Programa e entrada</legend>
+          <div class="campo">
+            <label for="programa">Programa (opcional)</label>
+            <textarea id="programa" name="programa" rows="6" aria-describedby="ajuda-programa"></textarea>
+            <p class="ajuda" id="ajuda-programa">Um momento por linha, até 6 linhas. Ex.: 21h30 Concerto no coreto</p>
+          </div>
+          <fieldset class="opcoes">
+            <legend>Entrada</legend>
+            <label><input type="radio" name="entrada" value="gratuita" checked /> Livre</label>
+            <label><input type="radio" name="entrada" value="paga" /> Paga</label>
+            <label><input type="radio" name="entrada" value="convite" /> Por convite</label>
+          </fieldset>
+          <div class="campo" id="campo-preco" hidden>
+            <label for="preco">Preço</label>
+            <input id="preco" name="preco" maxlength="20" aria-describedby="ajuda-preco" />
+            <p class="ajuda" id="ajuda-preco">Ex.: 5 €, crianças grátis</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Quem organiza</legend>
+          <div class="campo">
+            <label for="organizacao">Organização (opcional)</label>
+            <input id="organizacao" name="organizacao" maxlength="80" />
+          </div>
+          <div class="campo">
+            <label for="apoios">Apoios (opcional)</label>
+            <input id="apoios" name="apoios" maxlength="120" />
+          </div>
+          <div class="campo">
+            <label for="contacto">Contacto ou site (opcional)</label>
+            <input id="contacto" name="contacto" maxlength="80" />
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Estilo</legend>
+          <fieldset class="opcoes opcoes--estilo">
+            <legend>Estilo dos materiais</legend>
+            <label><input type="radio" name="estilo" value="classico" checked /> <span><strong>Clássico</strong> Fotografia em cima e um painel de cor por baixo.</span></label>
+            <label><input type="radio" name="estilo" value="festivo" /> <span><strong>Festivo</strong> Bandeirinhas, cores vivas e letras arredondadas.</span></label>
+            <label><input type="radio" name="estilo" value="moderno" /> <span><strong>Moderno</strong> Fundo claro, letras geométricas e a cor só nos destaques.</span></label>
+          </fieldset>
+          <div class="campo campo--cor">
+            <label for="cor">Cor principal</label>
+            <input id="cor" name="cor" type="color" value="#c23b22" aria-describedby="ajuda-cor" />
+            <p class="ajuda" id="ajuda-cor">A cor do fundo dos materiais. A cor do texto (branco ou escuro) é escolhida sozinha para se ler bem.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Imagens</legend>
+          <p class="ajuda">As imagens ficam só neste navegador. Use fotografias suas ou com autorização, de preferência sem rostos reconhecíveis.</p>
+          <div class="campo">
+            <span class="rotulo-campo" id="rotulo-logotipo">Logótipo (opcional; PNG com fundo transparente, de preferência)</span>
+            <input id="logotipo" name="logotipo" type="file" accept="image/png,image/jpeg,image/webp" class="ficheiro" aria-labelledby="rotulo-logotipo botao-logotipo" />
+            <label for="logotipo" class="botao botao--secundario" id="botao-logotipo">Escolher logótipo</label>
+            <div class="miniatura" id="mini-logotipo"></div>
+          </div>
+          <div class="campo">
+            <span class="rotulo-campo" id="rotulo-fotografia">Fotografia de fundo (opcional)</span>
+            <input id="fotografia" name="fotografia" type="file" accept="image/jpeg,image/png,image/webp" class="ficheiro" aria-labelledby="rotulo-fotografia botao-fotografia" />
+            <label for="fotografia" class="botao botao--secundario" id="botao-fotografia">Escolher fotografia</label>
+            <div class="miniatura" id="mini-fotografia"></div>
+          </div>
+          <div class="campo">
+            <label for="fotografiaAlt">O que mostra a fotografia?</label>
+            <input id="fotografiaAlt" name="fotografiaAlt" maxlength="150" aria-describedby="ajuda-alt" />
+            <p class="ajuda" id="ajuda-alt">Para quem não consegue ver a imagem. Ex.: Coreto iluminado à noite, com bandeirinhas.</p>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="previsualizacao" aria-labelledby="titulo-previsualizacao">
+        <h2 id="titulo-previsualizacao">Os seus materiais</h2>
+        <p class="ajuda" id="estado-materiais">Preencha o nome, o dia e o local para ver os materiais.</p>
+        <div class="acoes" id="acoes-materiais" hidden>
+          <button type="button" class="botao" id="descarregar-tudo">Descarregar tudo (ZIP)</button>
+          <button type="button" class="botao botao--secundario" id="imprimir">Imprimir o cartaz A4 ou guardar em PDF</button>
+        </div>
+        <p id="estado-descarga" class="estado" role="status" aria-live="polite"></p>
+        <div class="formatos" id="formatos"></div>
+      </section>
+
+      <section class="texto-publicacao" aria-labelledby="titulo-texto">
+        <h2 id="titulo-texto">Texto para a publicação</h2>
+        <p class="ajuda">Gerado a partir dos dados acima. Pode copiar e ajustar antes de publicar.</p>
+        <div class="bloco-texto">
+          <h3 id="titulo-curto">Versão curta <span class="contador" id="contador-curto"></span></h3>
+          <pre id="texto-curto" class="texto" tabindex="0" aria-labelledby="titulo-curto"></pre>
+          <button type="button" class="botao botao--secundario" data-copiar="texto-curto">Copiar versão curta</button>
+        </div>
+        <div class="bloco-texto">
+          <h3 id="titulo-longo">Versão longa <span class="contador" id="contador-longo"></span></h3>
+          <pre id="texto-longo" class="texto" tabindex="0" aria-labelledby="titulo-longo"></pre>
+          <button type="button" class="botao botao--secundario" data-copiar="texto-longo">Copiar versão longa</button>
+        </div>
+        <div class="bloco-texto">
+          <h3 id="titulo-alt">Texto alternativo das imagens</h3>
+          <pre id="texto-alt" class="texto" tabindex="0" aria-labelledby="titulo-alt"></pre>
+          <button type="button" class="botao botao--secundario" data-copiar="texto-alt">Copiar texto alternativo</button>
+        </div>
+        <p id="aviso-copia" class="estado" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="envolver">
+        <p>Cartaz · projeto de portefólio. Os dados ficam no seu navegador.</p>
+      </div>
+    </footer>
+    <div id="impressao" class="impressao" aria-hidden="true"></div>
+  </body>
+</html>
